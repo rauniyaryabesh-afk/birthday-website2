@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Siru 🌙</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- floating hearts -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- background music -->
+  <audio id="bgMusic" src="music/happy-birthday.mp3" preload="auto"></audio>
+ <audio id="clipMusic" src="music/your-clip-song.mp3" preload="auto"></audio>
+
+
+
+  <!-- ============ SCREEN: WISH FIRST ============ -->
+  <section class="screen active" id="sWishFirst">
+    <div class="card hero">
+      <div class="badge">🌙 Under the same moon</div>
+      <h1 class="h1">Happy Birthday <span id="nameTop">Siru</span> 🎂</h1>
+
+      <p class="lead typed" id="wishFirstTyped"></p>
+
+      <button class="btn primary wide" id="wishFirstNext">Okay… I’m here 🤍 →</button>
+      <p class="small muted">Go slowly baby… it’s your special day ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: WANNA SEE SURPRISE ============ -->
+  <section class="screen" id="sWanna">
+    <div class="card hero">
+      <div class="badge">🎁 One small question</div>
+      <h2 class="h2">Surprise chha baby ko lagi...herne ho? 😌</h2>
+      <p class="muted">Birthday girl deserves everything cute today 🎂</p>
+
+      <div class="chooseGrid">
+        <button class="btn primary" id="wannaYes">Umm herne 😌</button>
+        <button class="btn danger soft" id="wannaNo">Naii..hawa 😤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: NOPE 1 ============ -->
+  <section class="screen" id="sNope1">
+    <div class="card hero">
+      <div class="badge">😤 Huh??</div>
+      <h2 class="h2">No? why baby 🥺</h2>
+      <p class="lead">
+        Are you upset? 😶<br/>
+        Narisauna… I made this with love 😌💗<br/>
+        And it’s your birthday today 🎂
+      </p>
+
+      <div class="chooseGrid">
+        <button class="btn ghost" id="nopeBack1">Okay fine… show me 😶</button>
+        <button class="btn danger soft" id="nopeMore">Still no 🙄</button>
+      </div>
+
+      <p class="small muted">(I’m watching you 😤)</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: NOPE 2 ============ -->
+  <section class="screen" id="sNope2">
+    <div class="card hero">
+      <div class="badge">😤 Listen Miss</div>
+      <h2 class="h2">I’m not accepting “no” today haii 😌</h2>
+      <p class="lead">
+        It’s your birthday baby…<br/>
+        If you don’t open this surprise...<br/>
+        Mah afai nepal aayera kholna lauchu haii 😤💖
+      </p>
+
+      <button class="btn primary wide" id="nopeBack2">Okay okay… show me 🙈</button>
+      <p class="hint">(Good girl 😌)</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: MOOD ============ -->
+  <section class="screen" id="sMood">
+    <div class="card hero">
+      <div class="badge">💭 Mood check</div>
+      <h2 class="h2">How’s my birthday girl feeling right now? 🎂</h2>
+
+      <div class="grid3">
+        <button class="btn ghost" id="mHappy">Happy 😊</button>
+        <button class="btn ghost" id="mTired">Tired 😴</button>
+        <button class="btn ghost" id="mAnnoyed">Annoyed 😤</button>
+      </div>
+
+      <p class="lead reply" id="moodReply"></p>
+
+      <button class="btn primary wide" id="moodNext" disabled>Okay… keep going 🤍 →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: TRUST ============ -->
+  <section class="screen" id="sTrust">
+    <div class="card hero">
+      <div class="badge">🤝 Just askin…</div>
+      <h2 class="h2">Do you trust me? 😌</h2>
+
+      <div class="chooseGrid">
+        <button class="btn ghost" id="tYes">Yes, I trust you 💖</button>
+        <button class="btn ghost" id="tDepends">Hmm… depends 😏</button>
+      </div>
+
+      <p class="lead reply" id="trustMsg"></p>
+
+      <button class="btn primary wide" id="trustNext" disabled>Okay… hold my hand 🤍 →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: PROMISE ============ -->
+  <section class="screen" id="sPromise">
+    <div class="card hero">
+      <div class="badge">🤍 Tiny promise</div>
+      <h2 class="h2">One cute condition 😌</h2>
+      <p class="muted">Because it’s your birthday…</p>
+
+      <p class="lead">Promise you’ll go slowly and feel everything? 🤍</p>
+
+      <div class="chooseGrid">
+        <button class="btn ghost" id="pYes">I promise 🤍</button>
+        <button class="btn ghost" id="pNo">No conditions 😤</button>
+      </div>
+
+      <p class="lead reply" id="promiseMsg"></p>
+      <button class="btn primary wide" id="promiseNext" disabled>Okay… unlock the surprise ✨ →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: LOADING ============ -->
+  <section class="screen" id="sLoad">
+    <div class="card hero">
+      <div class="badge">✨ Preparing</div>
+      <h2 class="h2">Preparing your birthday surprise…</h2>
+
+      <div class="bar">
+        <div class="barFill" id="barFill"></div>
+      </div>
+      <p class="muted" id="barText">Loading…</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: GATE ============ -->
+  <section class="screen" id="sGate">
+    <div class="card hero">
+      <div class="badge">🔒 Unlock</div>
+      <h2 class="h2">Okay <span id="nameGate">Siru</span>… unlock it 😌</h2>
+
+      <label class="label">Write the first date we met: thaha chaina hola haina? I knew..aba letter ma hera jaldi jaldi</label>
+      <input class="input" id="gateInput" placeholder="DD/MM/YYYY" />
+      <button class="btn primary wide" id="gateBtn">Unlock 🔓</button>
+
+      <p class="small reply" id="gateMsg"></p>
+      <p class="small muted">Hint: write in <b>DD/MM/YYYY</b> format (example: 05/12/2023)</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: CAKE ============ -->
+  <section class="screen" id="sCake">
+    <div class="card hero">
+      <div class="badge">🎂 Birthday ritual</div>
+      <h2 class="h2">Happy Birthday <span id="nameCake">Siru</span> 🌙</h2>
+      <p class="muted">Tap the cake to begin 🎶</p>
+
+      <div class="cakeStage">
+        <button class="cakeBtn" id="cakeBtn" aria-label="Tap the cake">
+          <svg class="cakeSvg" viewBox="0 0 520 360" aria-hidden="true">
+            <ellipse cx="260" cy="320" rx="190" ry="26" fill="rgba(255,255,255,0.12)"/>
+            <ellipse cx="260" cy="320" rx="160" ry="18" fill="rgba(255,255,255,0.07)"/>
+
+            <path d="M120 140 Q260 80 400 140 L420 290 Q260 330 100 290 Z"
+                  fill="rgba(255,210,235,0.35)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+
+            <path d="M120 140 Q160 110 200 130 Q240 150 280 125 Q320 100 360 135 Q390 160 400 140
+                     Q260 90 120 140 Z"
+                  fill="rgba(255,150,210,0.35)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+
+            <path d="M135 165 Q150 195 160 165 Q170 200 185 165 Q200 205 215 165
+                     Q230 195 245 165 Q260 205 275 165 Q290 195 305 165
+                     Q320 210 335 165 Q350 195 365 165 Q380 200 395 165"
+                  fill="none" stroke="rgba(255,170,220,0.55)" stroke-width="10" stroke-linecap="round"/>
+
+            <g id="candles">
+              <rect x="210" y="86" width="18" height="55" rx="8" fill="rgba(255,255,255,0.35)"/>
+              <rect x="251" y="78" width="18" height="63" rx="8" fill="rgba(255,255,255,0.28)"/>
+              <rect x="292" y="88" width="18" height="53" rx="8" fill="rgba(255,255,255,0.32)"/>
+              <path class="flame" d="M219 78 C210 92 214 102 219 108 C224 102 228 92 219 78Z" fill="rgba(255,200,120,0.75)"/>
+              <path class="flame" d="M260 70 C251 84 255 96 260 102 C265 96 269 84 260 70Z" fill="rgba(255,200,120,0.75)"/>
+              <path class="flame" d="M301 80 C292 94 296 104 301 110 C306 104 310 94 301 80Z" fill="rgba(255,200,120,0.75)"/>
+            </g>
+          </svg>
+
+          <span class="tapDot" id="dot"></span>
+        </button>
+      </div>
+
+      <p class="lead reply show" id="cakeHint">Tap the cake once to start music 🎶</p>
+      <p class="small muted" id="cakeState">Waiting…</p>
+
+      <div class="miniControls">
+        <button class="btn ghost" id="musicPlay">Play 🎶</button>
+        <button class="btn ghost" id="musicPause">Pause</button>
+        <span class="muted" id="musicMini"></span>
+      </div>
+
+      <button class="btn primary wide" id="cakeNext" disabled>Okay… I made my wish 🎂 →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: CAKE CUT + FIRST CAKE QUESTION ============ -->
+  <section class="screen" id="sCut">
+    <div class="card hero">
+      <div class="badge">🍰 Cake time</div>
+      <h2 class="h2">Now cut the cake, birthday girl 😌</h2>
+      <p class="muted">Knife ma touch gara ani cake katum sangai ✨</p>
+
+      <div class="cutWrap">
+        <div class="cakeArt" id="cakeArt">
+          <svg class="cakeSvg" viewBox="0 0 520 360" aria-hidden="true">
+            <ellipse cx="260" cy="320" rx="190" ry="26" fill="rgba(255,255,255,0.12)"/>
+            <ellipse cx="260" cy="320" rx="160" ry="18" fill="rgba(255,255,255,0.07)"/>
+
+            <path d="M120 140 Q260 80 400 140 L420 290 Q260 330 100 290 Z"
+                  fill="rgba(255,210,235,0.35)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+
+            <path d="M120 140 Q160 110 200 130 Q240 150 280 125 Q320 100 360 135 Q390 160 400 140
+                     Q260 90 120 140 Z"
+                  fill="rgba(255,150,210,0.35)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+
+            <path d="M135 165 Q150 195 160 165 Q170 200 185 165 Q200 205 215 165
+                     Q230 195 245 165 Q260 205 275 165 Q290 195 305 165
+                     Q320 210 335 165 Q350 195 365 165 Q380 200 395 165"
+                  fill="none" stroke="rgba(255,170,220,0.55)" stroke-width="10" stroke-linecap="round"/>
+
+            <g id="sliceGroup" class="sliceGroup">
+              <path d="M318 138 Q260 110 200 138 L212 286 Q260 308 306 286 Z"
+                    fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+              <path d="M318 138 Q260 100 200 138"
+                    fill="none" stroke="rgba(255,170,220,0.55)" stroke-width="10" stroke-linecap="round"/>
+            </g>
+
+            <path id="cutLine" d="M300 140 L320 290" stroke="rgba(255,255,255,0.0)" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+
+          <button class="knifeBtn" id="knifeBtn" aria-label="Cut the cake">🔪</button>
+        </div>
+      </div>
+
+      <div class="qaBox">
+        <p class="lead" style="margin:0 0 10px 0;">
+          <b>Kaslai dine honi first cake?</b> 😌
+        </p>
+
+        <div class="grid2">
+          <button class="btn ghost" id="cakeToMe">Yabby laai 😌</button>
+          <button class="btn ghost" id="cakeToOthers">Arulai 🙄</button>
+        </div>
+
+        <p class="lead reply" id="cutReply" style="margin-top:12px;"></p>
+
+        <button class="btn primary wide" id="cutJk" style="display:none; margin-top:10px;">
+          Nai nai jiskeko ho… you know my habit...Yabby 😌
+        </button>
+
+        <button class="btn primary wide" id="cutNext" disabled style="margin-top:10px; display:none;">
+          Okay… soft soft 🌙 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: PAUSE ============ -->
+  <section class="screen" id="sPause">
+    <div class="card hero">
+      <div class="badge">⏳ Small pause</div>
+      <h2 class="h2">Wait… just a little 😌</h2>
+
+      <div class="count" id="pauseCount">10</div>
+      <p class="lead reply" id="pauseText"></p>
+
+      <button class="btn primary wide" id="pauseNext" disabled>Achha Achha 🌙 →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: FIGHT MESSAGE ============ -->
+  <section class="screen" id="sFight">
+    <div class="card hero">
+      <div class="badge">🫶 Something real</div>
+      <h2 class="h2">Just one real thing…</h2>
+
+      <div class="quote">
+        <p class="lead typed" id="fightTyped"></p>
+      </div>
+
+      <div class="grid2">
+        <button class="btn ghost" id="fightSkip">Skip typing</button>
+        <button class="btn primary" id="fightNext" disabled>Umm bujhe 🤍 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: APOLOGY (Idea 5) ============ -->
+  <section class="screen" id="sApology">
+    <div class="card">
+      <div class="badge">🕊️ One small thing</div>
+      <h2 class="h2">Just quietly…</h2>
+      <p class="muted">No drama. Just truth 😌</p>
+
+      <div class="quote">
+        <p id="apologyTyped" class="lead"></p>
+      </div>
+
+      <div class="grid2" style="margin-top:14px;">
+        <button class="btn ghost" id="apologySkip">Skip typing</button>
+        <button class="btn primary" id="apologyNext" disabled>I know baby 🤍</button>
+      </div>
+
+      <p class="small muted">Birthday reminder: I’m grateful you were born 🎂</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: CHOOSE EACH OTHER ============ -->
+  <section class="screen" id="sChoose">
+    <div class="card hero">
+      <div class="badge">🤍 One choice</div>
+      <h2 class="h2">On your birthday… I just want to ask you one thing 😌</h2>
+
+      <div class="grid2">
+        <button class="btn ghost" id="giveUpBtn">No, I’m mad 😤</button>
+        <button class="btn primary" id="chooseBtn">I choose us 🤍</button>
+      </div>
+
+      <p class="lead reply" id="chooseMsg"></p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: LOVE LETTER ============ -->
+  <section class="screen" id="sLetter">
+    <div class="card hero">
+      <div class="badge">💌 Love letter</div>
+      <h2 class="h2">Read slowly…</h2>
+
+      <div class="quote">
+        <p class="lead typed" id="letterTyped"></p>
+        <p class="sig" id="letterSig" style="display:none;"></p>
+      </div>
+
+      <div class="grid2">
+        <button class="btn ghost" id="letterSkip">Skip typing</button>
+        <button class="btn primary" id="letterNext" disabled>Okay… memories herum 🌙 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: MEMORIES ============ -->
+  <section class="screen" id="sMem">
+    <div class="card hero">
+      <div class="badge">📸 Memories</div>
+      <h2 class="h2" id="memTitle">Memories</h2>
+      <p class="lead" id="memPrompt"></p>
+
+      <div class="grid3" id="memOptions"></div>
+
+      <p class="lead reply" id="memReply"></p>
+
+      <div class="memFrame" id="memFrame" style="display:none;">
+        <div class="memPhoto" id="memPhoto1"></div>
+        <div class="memPhoto" id="memPhoto2"></div>
+      </div>
+      <p class="muted" id="memCap"></p>
+
+      <div class="grid3" style="margin-top:12px;">
+        <button class="btn ghost" id="memPrev">Back</button>
+        <button class="btn ghost" id="memNext" disabled>Next memory 🌸</button>
+        <button class="btn primary" id="memFinal" style="display:none;">One last thing… 🌙</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: ENDING CHOICE (Idea 7) ============ -->
+  <section class="screen" id="sEnding">
+    <div class="card hero">
+      <div class="badge">🌙 Your ending</div>
+      <h2 class="h2">Since it’s your birthday… how do you want to end this? 😌</h2>
+      <p class="muted">Choose the vibe baby 🤍</p>
+
+      <div class="grid3">
+        <button class="btn ghost" id="endSoft">Soft & emotional 🤍</button>
+        <button class="btn ghost" id="endFunny">Funny & cute 😄</button>
+        <button class="btn ghost" id="endHopeful">Hopeful & future 🌱</button>
+      </div>
+
+      <div class="typebox" style="margin-top:14px;">
+        <h3 class="h3" id="endingTitle">Pick one 😌</h3>
+        <p class="lead reply" id="endingText"></p>
+      </div>
+
+      <button class="btn primary wide" id="endingNext" disabled>Okay… take me to final 🌙 →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: FINAL ============ -->
+  <section class="screen" id="sFinal">
+    <div class="card hero finalCard">
+      <canvas id="confetti"></canvas>
+
+      <div class="badge">🎉 Final</div>
+      <h2 class="h2">Happy Birthday <span id="nameFinal">Siru</span> 🌙</h2>
+
+      <button class="btn primary wide" id="finalBtn">What? 😶</button>
+
+      <div class="finalBox" id="finalBox" style="display:none;">
+        <p class="lead">
+          Happy Birthday mero Siru 🌙<br/><br/>
+          I’m glad the world got you.<br/><br/>
+          And I’m even more glad<br/>
+          I get to love you and you are with me 🤍
+        </p>
+
+        <p class="muted">If you smiled even a little… screenshot and send me 😌</p>
+
+        <div class="grid2">
+          <button class="btn ghost" id="musicToggle">Pause Music</button>
+          <button class="btn ghost" id="restart">Restart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: CHILDHOOD MOMENT ============ -->
+<section class="screen" id="sChildhood">
+  <div class="card hero">
+    <div class="badge">Mero Pyaari Siru</div>
+    <h2 class="h2">This is what I felt when I saw you for the first time 🥺🤍</h2>
+    <p class="muted">When I saw you first time, I completely fell in love with you, and now I am loving you more ✨</p>
+
+    <div class="childWrap">
+      <img 
+  id="childPhoto"
+  class="childPhoto"
+  
+  alt=""
+/>
+
+    </div>
+
+    <div class="typebox" style="margin-top:14px;">
+      <h3 class="h3">A small memory back to our school when I saw you for the first time I FELT LIKE THIS</h3>
+      <p class="lead reply" id="childMsg"></p>
+
+      <div class="grid2" style="margin-top:10px;">
+        <button class="btn primary" id="childPlay">Play this 20 seconds 🎶</button>
+        <button class="btn ghost" id="childStop">Stop</button>
+      </div>
+
+      <p class="small muted" id="childTimer">Clip: 00:20 → 00:40</p>
+    </div>
+
+    <button class="btn primary wide" id="childNext" disabled>
+      Okay… continue 🌙 →
+    </button>
+  </div>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
